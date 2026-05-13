@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TP Maths — Entraînement Cycle 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ========== RESET & BASE ========== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Manrope', 'Helvetica Neue', sans-serif;
+    background: #fbf7f0;
+    color: #1a1a2e;
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(245, 158, 11, 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(67, 56, 202, 0.04) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' /%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Fraunces', Georgia, serif; font-weight: 700; letter-spacing: -0.02em; }
+  code, .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+  /* ========== LAYOUT ========== */
+  .layout { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; position: relative; z-index: 1; }
+
+  /* ========== SIDEBAR ========== */
+  .sidebar {
+    position: sticky; top: 0; height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #e8e3d8;
+    padding: 32px 24px;
+    display: flex; flex-direction: column;
+    overflow-y: auto;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid #f0ebe0; }
+  .brand-mark {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #2d2d4a 100%);
+    color: #fbf7f0;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 12px;
+    font-family: 'Fraunces', serif;
+    font-size: 22px; font-weight: 900;
+    font-style: italic;
+  }
+  .brand-text { flex: 1; }
+  .brand-title { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; line-height: 1.1; }
+  .brand-sub { font-size: 11px; color: #6b6b80; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
+
+  .nav-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: #8a8a9a; margin: 16px 0 8px; font-weight: 600; }
+  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .nav a {
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #4a4a5e;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .nav a:hover { background: #faf6ec; color: #1a1a2e; }
+  .nav a.active { background: #1a1a2e; color: #fbf7f0; }
+  .nav a.active .nav-num { color: #fbf7f0; opacity: 0.6; }
+  .nav-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #b0b0c0; font-weight: 700; }
+
+  .brand-footer { margin-top: auto; padding-top: 24px; border-top: 1px solid #f0ebe0; font-size: 11px; color: #8a8a9a; text-align: center; }
+  .brand-footer strong { display: block; color: #4a4a5e; font-size: 12px; margin-bottom: 2px; }
+
+  /* ========== MAIN ========== */
+  main { padding: 64px 64px 120px; max-width: 1100px; }
+
+  /* ========== HOME ========== */
+  .hero { padding: 40px 0 64px; }
+  .hero-kicker {
+    display: inline-block;
+    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #8a6914; background: #fef3c7;
+    padding: 6px 14px; border-radius: 20px;
+    margin-bottom: 24px; font-weight: 600;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 6vw, 84px);
+    line-height: 0.95;
+    margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: italic; font-weight: 400; color: #c2410c; }
+  .hero-lede { font-size: 20px; color: #4a4a5e; max-width: 640px; line-height: 1.5; }
+
+  .dashboard {
+    margin-top: 56px;
+    background: #ffffff;
+    border: 1px solid #e8e3d8;
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .dashboard-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; }
+  .dashboard-head h2 { font-size: 24px; }
+  .reset-btn {
+    background: none; border: 1px solid #e8e3d8;
+    padding: 8px 14px; border-radius: 8px;
+    font-size: 12px; color: #6b6b80; cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .stat-card {
+    background: #fbf7f0;
+    border: 1px solid #e8e3d8;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex; flex-direction: column; gap: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--accent, #1a1a2e);
+  }
+  .stat-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8a8a9a; font-weight: 700; }
+  .stat-title { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 600; line-height: 1.2; }
+  .stat-score { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--accent, #1a1a2e); margin-top: 4px; }
+  .stat-bar { height: 6px; background: #f0ebe0; border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .stat-bar-fill { height: 100%; background: var(--accent, #1a1a2e); transition: width 0.4s; border-radius: 3px; }
+
+  /* ========== CHAPTER ========== */
+  .chapter {
+    --accent: #1a1a2e;
+    --accent-soft: #f0ebe0;
+    padding: 80px 0;
+    border-top: 1px solid #e8e3d8;
+  }
+  .chapter[data-color="indigo"] { --accent: #4338ca; --accent-soft: #e0e7ff; }
+  .chapter[data-color="rust"] { --accent: #c2410c; --accent-soft: #fed7aa; }
+  .chapter[data-color="forest"] { --accent: #15803d; --accent-soft: #d1fae5; }
+  .chapter[data-color="purple"] { --accent: #7e22ce; --accent-soft: #ede9fe; }
+  .chapter[data-color="crimson"] { --accent: #be123c; --accent-soft: #fecdd3; }
+  .chapter[data-color="teal"] { --accent: #0f766e; --accent-soft: #ccfbf1; }
+
+  .chapter-header { margin-bottom: 48px; display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: start; }
+  .chapter-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 96px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 0.9;
+    opacity: 0.9;
+  }
+  .chapter-title h2 { font-size: 44px; line-height: 1.05; margin-bottom: 16px; }
+  .chapter-title h2 em { font-style: italic; font-weight: 400; color: var(--accent); }
+  .chapter-lede { font-size: 17px; color: #4a4a5e; max-width: 560px; }
+
+  /* ========== COURS CARD ========== */
+  .cours-card {
+    background: var(--accent-soft);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 40px;
+    border-left: 4px solid var(--accent);
+  }
+  .cours-tag {
+    font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 700; color: var(--accent); margin-bottom: 10px;
+  }
+  .cours-card h4 { font-size: 18px; margin-bottom: 12px; color: #1a1a2e; }
+  .cours-card p { margin-bottom: 8px; }
+  .cours-card .formula {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(255,255,255,0.7);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 500;
+    margin: 4px 4px 4px 0;
+    font-size: 14px;
+  }
+  .cours-card ul { padding-left: 20px; margin: 8px 0; }
+  .cours-card li { margin-bottom: 4px; }
+
+  /* ========== EXERCISE ========== */
+  .exercise {
+    background: #ffffff;
+    border: 1px solid #e8e3d8;
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 20px;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+  .exercise:hover { border-color: var(--accent); }
+  .exercise-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+  .exercise-title {
+    font-family: 'Fraunces', serif;
+    font-size: 19px; font-weight: 600;
+  }
+  .exercise-title .letter {
+    display: inline-block;
+    width: 26px; height: 26px;
+    background: var(--accent);
+    color: white;
+    text-align: center; line-height: 26px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; font-weight: 700;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+  .exercise-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 600;
+    color: #6b6b80;
+    background: #faf6ec;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .exercise-score .ok { color: #15803d; }
+
+  .question {
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    color: #2a2a3e;
+  }
+  .question .mono { font-weight: 600; color: #1a1a2e; }
+  .question .highlight {
+    background: linear-gradient(180deg, transparent 60%, var(--accent-soft) 60%);
+    padding: 0 3px;
+  }
+
+  .answer-zone { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .answer-input {
+    flex: 1; min-width: 180px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    padding: 12px 16px;
+    border: 2px solid #e8e3d8;
+    border-radius: 10px;
+    background: #fbf7f0;
+    color: #1a1a2e;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .answer-input:focus { outline: none; border-color: var(--accent); background: white; }
+  .answer-input.ok { border-color: #15803d; background: #f0fdf4; }
+  .answer-input.ko { border-color: #b91c1c; background: #fef2f2; }
+
+  .btn {
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-check { background: var(--accent); color: white; }
+  .btn-check:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  .btn-new { background: white; color: #4a4a5e; border: 1px solid #e8e3d8; }
+  .btn-new:hover { border-color: #1a1a2e; }
+  .btn-show { background: transparent; color: var(--accent); border: none; text-decoration: underline; padding: 12px 8px; font-size: 13px; }
+
+  .feedback {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    display: none;
+    line-height: 1.5;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: #f0fdf4; color: #14532d; border: 1px solid #86efac; }
+  .feedback.ko { background: #fef2f2; color: #7f1d1d; border: 1px solid #fca5a5; }
+  .feedback.hint { background: #fffbeb; color: #78350f; border: 1px solid #fcd34d; }
+  .feedback .answer { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+
+  /* ========== TABLES (for proportionnalité) ========== */
+  .prop-table { border-collapse: collapse; margin: 8px 0 12px; font-family: 'JetBrains Mono', monospace; }
+  .prop-table td, .prop-table th {
+    border: 1.5px solid #1a1a2e;
+    padding: 10px 18px;
+    text-align: center;
+    font-size: 15px;
+    min-width: 60px;
+  }
+  .prop-table th { background: var(--accent-soft); font-weight: 600; }
+  .prop-table .unknown { color: var(--accent); font-weight: 700; font-size: 18px; }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: relative; height: auto; border-right: none; border-bottom: 1px solid #e8e3d8; }
+    main { padding: 32px 24px 80px; }
+    .chapter-header { grid-template-columns: 1fr; gap: 12px; }
+    .chapter-num { font-size: 64px; }
+    .chapter-title h2 { font-size: 32px; }
+    .hero h1 { font-size: 48px; }
+    .stats { grid-template-columns: 1fr; }
+  }
+
+  /* ========== UTIL ========== */
+  .hint-list { list-style: none; padding: 0; margin: 8px 0; }
+  .hint-list li::before { content: '▸ '; color: var(--accent); font-weight: 700; }
+  .hint-list li { padding-left: 4px; margin-bottom: 4px; font-size: 14px; color: #4a4a5e; }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ========== SIDEBAR ========== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">∑</div>
+      <div class="brand-text">
+        <div class="brand-title">TP Maths</div>
+        <div class="brand-sub">Cycle 4 · 4ᵉ / 3ᵉ</div>
+      </div>
+    </div>
+
+    <div class="nav-label">Chapitres</div>
+    <nav class="nav" id="nav">
+      <a href="#accueil"><span class="nav-num">00</span>Accueil</a>
+      <a href="#proportions"><span class="nav-num">01</span>Proportions & %</a>
+      <a href="#vitesse"><span class="nav-num">02</span>Temps & vitesse</a>
+      <a href="#fractions"><span class="nav-num">03</span>Fractions</a>
+      <a href="#puissances"><span class="nav-num">04</span>Puissances</a>
+      <a href="#factorisation"><span class="nav-num">05</span>Factorisation</a>
+      <a href="#equations"><span class="nav-num">06</span>Équations 1ᵉʳ degré</a>
+    </nav>
+
+    <div class="brand-footer">
+      <strong>Collège ESTIC Don Bosco</strong>
+      Saint-Dizier · M. Agostini
+    </div>
+  </aside>
+
+  <!-- ========== MAIN ========== -->
+  <main>
+
+    <!-- ========== ACCUEIL ========== -->
+    <section id="accueil">
+      <div class="hero">
+        <span class="hero-kicker">Travaux pratiques</span>
+        <h1>Entraîne-toi.<br>Encore et <em>encore</em>.</h1>
+        <p class="hero-lede">Six chapitres, des centaines d&rsquo;exercices générés au hasard, et une correction instantanée. Tu peux refaire chaque exercice autant de fois que tu veux — les nombres changent à chaque clic.</p>
+      </div>
+
+      <div class="dashboard">
+        <div class="dashboard-head">
+          <h2>Ton tableau de bord</h2>
+          <button class="reset-btn" id="resetBtn">↻ Réinitialiser les scores</button>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+    </section>
+
+    <!-- ========== 01. PROPORTIONS & POURCENTAGES ========== -->
+    <section id="proportions" class="chapter" data-color="indigo" data-chapter="proportions">
+      <div class="chapter-header">
+        <div class="chapter-num">01</div>
+        <div class="chapter-title">
+          <h2>Proportions & <em>pourcentages</em></h2>
+          <p class="chapter-lede">Pourcentage d&rsquo;une quantité, remises, hausses et baisses, quatrième proportionnelle — toute la mécanique de la proportionnalité.</p>
+        </div>
+      </div>
+
+      <div class="cours-card">
+        <div class="cours-tag">Rappel express</div>
+        <h4>L&rsquo;essentiel à retenir</h4>
+        <p><strong>p % de N</strong> se calcule par <span class="formula">N × p ÷ 100</span></p>
+        <p><strong>Augmenter de p %</strong> : <span class="formula">×(1 + p/100)</span> &nbsp; · &nbsp; <strong>Diminuer de p %</strong> : <span class="formula">×(1 − p/100)</span></p>
+        <p><strong>Évolution</strong> de V<sub>initial</sub> à V<sub>final</sub> : <span class="formula">(V_final − V_initial) ÷ V_initial × 100</span></p>
+        <p><strong>Quatrième proportionnelle</strong> : produit en croix, <span class="formula">x = (a × d) ÷ b</span></p>
+      </div>
+
+      <div class="exercise" data-ex="prop-a">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">A</span>Pourcentage d&rsquo;une quantité</div>
+          <div class="exercise-score" data-score="prop-a">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="Ta réponse">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="prop-b">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">B</span>Prix après remise</div>
+          <div class="exercise-score" data-score="prop-b">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="Prix en €">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="prop-c">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">C</span>Pourcentage d&rsquo;évolution</div>
+          <div class="exercise-score" data-score="prop-c">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="Évolution en %">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="prop-d">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">D</span>Quatrième proportionnelle</div>
+          <div class="exercise-score" data-score="prop-d">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="Valeur de x">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- ========== 02. TEMPS & VITESSE ========== -->
+    <section id="vitesse" class="chapter" data-color="rust" data-chapter="vitesse">
+      <div class="chapter-header">
+        <div class="chapter-num">02</div>
+        <div class="chapter-title">
+          <h2>Temps & <em>vitesse</em></h2>
+          <p class="chapter-lede">La célèbre relation v = d / t et toutes ses variations. Pense bien à vérifier les unités.</p>
+        </div>
+      </div>
+
+      <div class="cours-card">
+        <div class="cours-tag">Rappel express</div>
+        <h4>La triade vitesse-distance-temps</h4>
+        <p><span class="formula">v = d ÷ t</span> <span class="formula">d = v × t</span> <span class="formula">t = d ÷ v</span></p>
+        <p><strong>Conversions</strong> : <span class="formula">1 km/h = 1000/3600 m/s ≈ 0,278 m/s</span> &nbsp; · &nbsp; <span class="formula">× 3,6 pour passer de m/s à km/h</span></p>
+        <p><strong>Attention aux unités</strong> : si v est en km/h, alors t doit être en heures et d en km.</p>
+      </div>
+
+      <div class="exercise" data-ex="vit-a">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">A</span>Calculer une vitesse moyenne</div>
+          <div class="exercise-score" data-score="vit-a">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="Vitesse en km/h">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="vit-b">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">B</span>Calculer une distance</div>
+          <div class="exercise-score" data-score="vit-b">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="Distance en km">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="vit-c">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">C</span>Calculer un temps de trajet</div>
+          <div class="exercise-score" data-score="vit-c">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="Temps en heures (ex: 1.5)">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="vit-d">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">D</span>Conversion km/h ↔ m/s</div>
+          <div class="exercise-score" data-score="vit-d">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="Valeur convertie">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- ========== 03. FRACTIONS ========== -->
+    <section id="fractions" class="chapter" data-color="forest" data-chapter="fractions">
+      <div class="chapter-header">
+        <div class="chapter-num">03</div>
+        <div class="chapter-title">
+          <h2>Les <em>fractions</em></h2>
+          <p class="chapter-lede">Simplifier, additionner, multiplier, diviser. La règle d&rsquo;or : on simplifie toujours le résultat final.</p>
+        </div>
+      </div>
+
+      <div class="cours-card">
+        <div class="cours-tag">Rappel express</div>
+        <h4>Opérations sur les fractions</h4>
+        <p><strong>Addition / soustraction</strong> : il faut le même dénominateur, puis on additionne les numérateurs.</p>
+        <p><strong>Multiplication</strong> : <span class="formula">a/b × c/d = (a×c)/(b×d)</span></p>
+        <p><strong>Division</strong> : <span class="formula">a/b ÷ c/d = a/b × d/c</span> (on multiplie par l&rsquo;inverse).</p>
+        <p><strong>Simplifier</strong> : on divise haut et bas par leur PGCD.</p>
+        <p><em>Format des réponses</em> : écris ta fraction sous la forme <span class="formula">a/b</span> simplifiée. Un entier s&rsquo;écrit directement (ex : <span class="formula">3</span>).</p>
+      </div>
+
+      <div class="exercise" data-ex="frac-a">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">A</span>Simplifier une fraction</div>
+          <div class="exercise-score" data-score="frac-a">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="ex: 3/4">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="frac-b">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">B</span>Addition / soustraction</div>
+          <div class="exercise-score" data-score="frac-b">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="ex: 5/6">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="frac-c">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">C</span>Multiplication</div>
+          <div class="exercise-score" data-score="frac-c">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="ex: 2/9">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="frac-d">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">D</span>Division</div>
+          <div class="exercise-score" data-score="frac-d">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="ex: 7/3">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="frac-e">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">E</span>Fraction d&rsquo;une quantité</div>
+          <div class="exercise-score" data-score="frac-e">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="Nombre entier">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- ========== 04. PUISSANCES ========== -->
+    <section id="puissances" class="chapter" data-color="purple" data-chapter="puissances">
+      <div class="chapter-header">
+        <div class="chapter-num">04</div>
+        <div class="chapter-title">
+          <h2>Les <em>puissances</em></h2>
+          <p class="chapter-lede">Le produit, le quotient, la puissance d&rsquo;une puissance, et la notation scientifique pour dompter les très grands (ou très petits) nombres.</p>
+        </div>
+      </div>
+
+      <div class="cours-card">
+        <div class="cours-tag">Rappel express</div>
+        <h4>Les règles de calcul</h4>
+        <p><strong>Définition</strong> : <span class="formula">aⁿ = a × a × ... × a</span> (n facteurs)</p>
+        <p><strong>Produit (même base)</strong> : <span class="formula">aᵐ × aⁿ = aᵐ⁺ⁿ</span></p>
+        <p><strong>Quotient (même base)</strong> : <span class="formula">aᵐ ÷ aⁿ = aᵐ⁻ⁿ</span></p>
+        <p><strong>Puissance de puissance</strong> : <span class="formula">(aᵐ)ⁿ = aᵐˣⁿ</span></p>
+        <p><strong>Puissance négative</strong> : <span class="formula">a⁻ⁿ = 1 / aⁿ</span> &nbsp; · &nbsp; <strong>a⁰ = 1</strong> (si a ≠ 0)</p>
+        <p><em>Format des réponses</em> : écris <span class="formula">a^n</span> (avec le symbole ^). Pour 5³, tape <span class="formula">5^3</span>.</p>
+      </div>
+
+      <div class="exercise" data-ex="puiss-a">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">A</span>Calcul direct (valeur)</div>
+          <div class="exercise-score" data-score="puiss-a">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="Valeur entière">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="puiss-b">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">B</span>Produit de puissances</div>
+          <div class="exercise-score" data-score="puiss-b">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="ex: 5^7">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="puiss-c">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">C</span>Quotient de puissances</div>
+          <div class="exercise-score" data-score="puiss-c">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="ex: 3^4">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="puiss-d">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">D</span>Puissance de puissance</div>
+          <div class="exercise-score" data-score="puiss-d">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="ex: 2^12">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="puiss-e">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">E</span>Notation scientifique</div>
+          <div class="exercise-score" data-score="puiss-e">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="ex: 3.5 x 10^4">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- ========== 05. FACTORISATION ========== -->
+    <section id="factorisation" class="chapter" data-color="crimson" data-chapter="factorisation">
+      <div class="chapter-header">
+        <div class="chapter-num">05</div>
+        <div class="chapter-title">
+          <h2>La <em>factorisation</em></h2>
+          <p class="chapter-lede">Transformer une somme en produit : la clé pour résoudre, simplifier, et comprendre la structure d&rsquo;une expression.</p>
+        </div>
+      </div>
+
+      <div class="cours-card">
+        <div class="cours-tag">Rappel express</div>
+        <h4>Mettre en facteur</h4>
+        <p><strong>Facteur commun</strong> : <span class="formula">k×a + k×b = k(a + b)</span></p>
+        <p><strong>Avec une lettre</strong> : <span class="formula">x² + 3x = x(x + 3)</span> · <span class="formula">6x + 9 = 3(2x + 3)</span></p>
+        <p><strong>Identité remarquable (différence de carrés)</strong> : <span class="formula">a² − b² = (a − b)(a + b)</span></p>
+        <p><em>Format des réponses</em> : écris ta réponse comme <span class="formula">k(ax+b)</span> ou <span class="formula">x(x+a)</span>. Les espaces et l&rsquo;ordre des termes seront ignorés.</p>
+      </div>
+
+      <div class="exercise" data-ex="fact-a">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">A</span>Facteur numérique commun</div>
+          <div class="exercise-score" data-score="fact-a">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="ex: 3(2x+5)">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="fact-b">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">B</span>Facteur littéral (x en commun)</div>
+          <div class="exercise-score" data-score="fact-b">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="ex: x(x+5)">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="fact-c">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">C</span>Facteur mixte (nombre et lettre)</div>
+          <div class="exercise-score" data-score="fact-c">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="ex: 2x(x+3)">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="fact-d">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">D</span>Différence de carrés</div>
+          <div class="exercise-score" data-score="fact-d">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="ex: (x-3)(x+3)">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- ========== 06. ÉQUATIONS ========== -->
+    <section id="equations" class="chapter" data-color="teal" data-chapter="equations">
+      <div class="chapter-header">
+        <div class="chapter-num">06</div>
+        <div class="chapter-title">
+          <h2>Équations du <em>premier degré</em></h2>
+          <p class="chapter-lede">Trouver la valeur cachée de x. La règle d&rsquo;or : faire la même chose des deux côtés du signe égal.</p>
+        </div>
+      </div>
+
+      <div class="cours-card">
+        <div class="cours-tag">Rappel express</div>
+        <h4>La méthode universelle</h4>
+        <p><strong>1.</strong> Développer s&rsquo;il y a des parenthèses.</p>
+        <p><strong>2.</strong> Regrouper les x à gauche, les nombres à droite (on additionne/soustrait des deux côtés).</p>
+        <p><strong>3.</strong> Diviser des deux côtés par le coefficient de x.</p>
+        <p><em>Format des réponses</em> : écris la valeur de x. Décimaux acceptés (ex : <span class="formula">2.5</span> ou <span class="formula">2,5</span>). Fractions aussi (ex : <span class="formula">5/2</span>).</p>
+      </div>
+
+      <div class="exercise" data-ex="eq-a">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">A</span>x + a = b</div>
+          <div class="exercise-score" data-score="eq-a">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="x = ?">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="eq-b">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">B</span>ax = b</div>
+          <div class="exercise-score" data-score="eq-b">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="x = ?">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="eq-c">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">C</span>ax + b = c</div>
+          <div class="exercise-score" data-score="eq-c">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="x = ?">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="eq-d">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">D</span>ax + b = cx + d</div>
+          <div class="exercise-score" data-score="eq-d">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="x = ?">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="exercise" data-ex="eq-e">
+        <div class="exercise-head">
+          <div class="exercise-title"><span class="letter">E</span>Avec parenthèses</div>
+          <div class="exercise-score" data-score="eq-e">0 / 0</div>
+        </div>
+        <div class="question"></div>
+        <div class="answer-zone">
+          <input type="text" class="answer-input" placeholder="x = ?">
+          <button class="btn btn-check">Vérifier</button>
+          <button class="btn btn-new">Nouvel exercice</button>
+          <button class="btn btn-show">Voir la solution</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   UTILITAIRES
+============================================================ */
+const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+const choice = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const pgcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); return b === 0 ? a : pgcd(b, a % b); };
+const simplifyFrac = (n, d) => {
+  if (d < 0) { n = -n; d = -d; }
+  const g = pgcd(Math.abs(n), Math.abs(d)) || 1;
+  return [n / g, d / g];
+};
+
+/* Tolérance numérique pour vérifications décimales */
+const approxEq = (a, b, tol = 0.01) => Math.abs(a - b) < tol;
+
+/* Parse une saisie numérique avec , ou . */
+function parseNum(s) {
+  if (s === null || s === undefined) return NaN;
+  s = String(s).trim().replace(/\s+/g, '').replace(',', '.');
+  return parseFloat(s);
+}
+
+/* Parse une fraction "a/b" ou un entier "n" */
+function parseFraction(s) {
+  if (!s) return null;
+  s = String(s).trim().replace(/\s+/g, '').replace(',', '.');
+  if (s.includes('/')) {
+    const parts = s.split('/');
+    if (parts.length !== 2) return null;
+    const n = parseFloat(parts[0]);
+    const d = parseFloat(parts[1]);
+    if (isNaN(n) || isNaN(d) || d === 0) return null;
+    return [n, d];
+  }
+  const v = parseFloat(s);
+  if (isNaN(v)) return null;
+  return [v, 1];
+}
+
+/* Comparaison de fractions sous forme simplifiée */
+function fracEqual(userStr, expectedNum, expectedDen) {
+  const f = parseFraction(userStr);
+  if (!f) return false;
+  const [un, ud] = f;
+  if (ud === 0) return false;
+  // Comparer par produit en croix (en supportant entiers et décimaux)
+  return Math.abs(un * expectedDen - expectedNum * ud) < 0.0001;
+}
+
+/* Nettoyer une expression algébrique pour comparaison
+   - retire espaces
+   - convertit en minuscules
+   - normalise *
+*/
+function normalizeAlg(s) {
+  return String(s).toLowerCase().replace(/\s+/g, '').replace(/\*/g, '').replace(/\u2212/g, '-');
+}
+
+/* Vérifier qu'une expression factorisée correspond à la liste de formes acceptées */
+function matchAlg(user, acceptedForms) {
+  const u = normalizeAlg(user);
+  return acceptedForms.some(f => normalizeAlg(f) === u);
+}
+
+/* Affichage joli d'une fraction */
+function fmtFrac(n, d) {
+  if (d === 1) return String(n);
+  if (n === 0) return '0';
+  return `${n}/${d}`;
+}
+
+/* Affichage d'un exposant en HTML */
+function sup(n) { return `<sup>${n}</sup>`; }
+
+/* ============================================================
+   SCORES
+============================================================ */
+const SCORE_KEY = 'tpMathsScores_v1';
+let scores = {};
+try { scores = JSON.parse(localStorage.getItem(SCORE_KEY) || '{}'); } catch(e) { scores = {}; }
+
+const CHAPTERS = [
+  { id: 'proportions', label: 'Proportions & %', exs: ['prop-a','prop-b','prop-c','prop-d'], color: '#4338ca' },
+  { id: 'vitesse', label: 'Temps & vitesse', exs: ['vit-a','vit-b','vit-c','vit-d'], color: '#c2410c' },
+  { id: 'fractions', label: 'Fractions', exs: ['frac-a','frac-b','frac-c','frac-d','frac-e'], color: '#15803d' },
+  { id: 'puissances', label: 'Puissances', exs: ['puiss-a','puiss-b','puiss-c','puiss-d','puiss-e'], color: '#7e22ce' },
+  { id: 'factorisation', label: 'Factorisation', exs: ['fact-a','fact-b','fact-c','fact-d'], color: '#be123c' },
+  { id: 'equations', label: 'Équations 1\u02E2\u1D57 degré', exs: ['eq-a','eq-b','eq-c','eq-d','eq-e'], color: '#0f766e' }
+];
+
+function recordScore(exId, ok) {
+  if (!scores[exId]) scores[exId] = { ok: 0, total: 0 };
+  scores[exId].total++;
+  if (ok) scores[exId].ok++;
+  try { localStorage.setItem(SCORE_KEY, JSON.stringify(scores)); } catch(e) {}
+  refreshExerciseScore(exId);
+  refreshDashboard();
+}
+
+function refreshExerciseScore(exId) {
+  const el = document.querySelector(`[data-score="${exId}"]`);
+  if (!el) return;
+  const s = scores[exId] || { ok: 0, total: 0 };
+  el.innerHTML = `<span class="ok">${s.ok}</span> / ${s.total}`;
+}
+
+function refreshDashboard() {
+  const stats = document.getElementById('stats');
+  stats.innerHTML = '';
+  let idx = 1;
+  for (const ch of CHAPTERS) {
+    let ok = 0, total = 0;
+    for (const ex of ch.exs) {
+      const s = scores[ex];
+      if (s) { ok += s.ok; total += s.total; }
+    }
+    const pct = total > 0 ? Math.round((ok / total) * 100) : 0;
+    const card = document.createElement('div');
+    card.className = 'stat-card';
+    card.style.setProperty('--accent', ch.color);
+    card.innerHTML = `
+      <div class="stat-num">0${idx} · ${total} réponses</div>
+      <div class="stat-title">${ch.label}</div>
+      <div class="stat-score">${ok} / ${total}${total > 0 ? ` <span style="font-size:14px;color:#8a8a9a;">— ${pct}%</span>` : ''}</div>
+      <div class="stat-bar"><div class="stat-bar-fill" style="width:${pct}%"></div></div>
+    `;
+    stats.appendChild(card);
+    idx++;
+  }
+}
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (!confirm('Effacer tous tes scores ? Cette action est irréversible.')) return;
+  scores = {};
+  try { localStorage.removeItem(SCORE_KEY); } catch(e) {}
+  document.querySelectorAll('[data-score]').forEach(el => { el.innerHTML = '<span class="ok">0</span> / 0'; });
+  refreshDashboard();
+});
+
+/* ============================================================
+   GÉNÉRATEURS D'EXERCICES
+   Chacun retourne : { html, check(userInput) -> {ok, message}, solution }
+============================================================ */
+const generators = {
+
+  /* ========== PROPORTIONS ========== */
+  'prop-a': () => {
+    const pcts = [5, 10, 15, 20, 25, 30, 40, 50, 60, 75];
+    const p = choice(pcts);
+    const baseChoices = [20, 40, 50, 60, 80, 100, 120, 150, 200, 250, 300, 400, 500, 800];
+    const N = choice(baseChoices);
+    const result = (N * p) / 100;
+    return {
+      html: `Calcule <span class="highlight">${p} %</span> de <span class="mono">${N}</span>.`,
+      check: (input) => {
+        const v = parseNum(input);
+        if (isNaN(v)) return { ok: false, message: 'Réponse non reconnue.' };
+        return approxEq(v, result, 0.01)
+          ? { ok: true, message: `Bravo ! ${p} % de ${N} = <span class="answer">${result}</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">${result}</span>. Méthode : ${N} × ${p} ÷ 100 = ${result}.` };
+      },
+      solution: `${N} × ${p} ÷ 100 = ${result}`
+    };
+  },
+
+  'prop-b': () => {
+    const prix = choice([40, 50, 60, 75, 80, 90, 100, 120, 150, 180, 200, 250, 300, 400]);
+    const remise = choice([10, 15, 20, 25, 30, 40, 50]);
+    const result = Math.round(prix * (1 - remise / 100) * 100) / 100;
+    return {
+      html: `Un article coûte <span class="mono">${prix} €</span>. Le commerçant applique une remise de <span class="highlight">${remise} %</span>. Quel est le nouveau prix ?`,
+      check: (input) => {
+        const v = parseNum(input);
+        if (isNaN(v)) return { ok: false, message: 'Réponse non reconnue.' };
+        return approxEq(v, result, 0.01)
+          ? { ok: true, message: `Bravo ! Le nouveau prix est <span class="answer">${result} €</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">${result} €</span>. Méthode : ${prix} × (1 − ${remise}/100) = ${prix} × ${(1 - remise/100).toFixed(2)} = ${result}.` };
+      },
+      solution: `${prix} × ${(1 - remise/100).toFixed(2)} = ${result} €`
+    };
+  },
+
+  'prop-c': () => {
+    // Évolution simple, avec valeurs qui donnent un % entier
+    const cases = [
+      [50, 60], [80, 100], [200, 250], [40, 50], [100, 75], [200, 150], [60, 90], [80, 120],
+      [150, 180], [400, 500], [50, 40], [120, 96], [250, 300], [80, 60], [100, 130], [200, 240]
+    ];
+    const [vi, vf] = choice(cases);
+    const result = ((vf - vi) / vi) * 100;
+    const sign = result >= 0 ? '+' : '';
+    return {
+      html: `Une valeur passe de <span class="mono">${vi}</span> à <span class="mono">${vf}</span>. Calcule le pourcentage d&rsquo;évolution.`,
+      check: (input) => {
+        let s = String(input).trim().replace('%','').replace(',','.');
+        const v = parseFloat(s);
+        if (isNaN(v)) return { ok: false, message: 'Réponse non reconnue (donne un pourcentage, ex : 25 ou -20).' };
+        return approxEq(v, result, 0.1)
+          ? { ok: true, message: `Bravo ! Évolution = <span class="answer">${sign}${result} %</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">${sign}${result} %</span>. Méthode : (${vf} − ${vi}) ÷ ${vi} × 100 = ${result.toFixed(2)} %.` };
+      },
+      solution: `(${vf} − ${vi}) ÷ ${vi} × 100 = ${sign}${result} %`
+    };
+  },
+
+  'prop-d': () => {
+    // Tableau a/b = c/x avec x entier
+    const k = choice([2, 3, 4, 5, 6, 7]);
+    const a = rand(2, 9);
+    const b = a * k;
+    const c = rand(3, 12);
+    const x = c * k;
+    const html = `
+      Complète le tableau de proportionnalité ci-dessous (calcule <span class="highlight">x</span>) :
+      <table class="prop-table" style="margin-top:14px;">
+        <tr><td>${a}</td><td>${c}</td></tr>
+        <tr><td>${b}</td><td class="unknown">x</td></tr>
+      </table>
+    `;
+    return {
+      html,
+      check: (input) => {
+        const v = parseNum(input);
+        if (isNaN(v)) return { ok: false, message: 'Réponse non reconnue.' };
+        return approxEq(v, x, 0.01)
+          ? { ok: true, message: `Bravo ! x = <span class="answer">${x}</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">x = ${x}</span>. Produit en croix : x = (${b} × ${c}) ÷ ${a} = ${x}.` };
+      },
+      solution: `x = (${b} × ${c}) ÷ ${a} = ${x}`
+    };
+  },
+
+  /* ========== VITESSE ========== */
+  'vit-a': () => {
+    const v = choice([40, 50, 60, 70, 80, 90, 100, 110, 120]);
+    const t = choice([1, 2, 3, 4, 5, 0.5, 1.5, 2.5]);
+    const d = v * t;
+    return {
+      html: `Un véhicule parcourt <span class="mono">${d} km</span> en <span class="mono">${t} h</span>. Calcule sa vitesse moyenne en km/h.`,
+      check: (input) => {
+        const x = parseNum(input);
+        if (isNaN(x)) return { ok: false, message: 'Réponse non reconnue.' };
+        return approxEq(x, v, 0.1)
+          ? { ok: true, message: `Bravo ! v = <span class="answer">${v} km/h</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">${v} km/h</span>. Méthode : v = d ÷ t = ${d} ÷ ${t} = ${v} km/h.` };
+      },
+      solution: `v = ${d} ÷ ${t} = ${v} km/h`
+    };
+  },
+
+  'vit-b': () => {
+    const v = choice([30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130]);
+    const t = choice([1, 2, 3, 4, 5, 0.5, 1.5, 2.5, 3.5]);
+    const d = v * t;
+    return {
+      html: `Un train roule à <span class="mono">${v} km/h</span> pendant <span class="mono">${t} h</span>. Quelle distance parcourt-il ?`,
+      check: (input) => {
+        const x = parseNum(input);
+        if (isNaN(x)) return { ok: false, message: 'Réponse non reconnue.' };
+        return approxEq(x, d, 0.1)
+          ? { ok: true, message: `Bravo ! d = <span class="answer">${d} km</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">${d} km</span>. Méthode : d = v × t = ${v} × ${t} = ${d}.` };
+      },
+      solution: `d = ${v} × ${t} = ${d} km`
+    };
+  },
+
+  'vit-c': () => {
+    const v = choice([40, 50, 60, 80, 100, 120]);
+    const tFactor = choice([1, 2, 3, 4, 0.5, 1.5, 2.5]);
+    const d = v * tFactor;
+    const t = tFactor;
+    return {
+      html: `Un cycliste parcourt <span class="mono">${d} km</span> à la vitesse de <span class="mono">${v} km/h</span>. Combien de temps met-il (en heures) ?`,
+      check: (input) => {
+        const x = parseNum(input);
+        if (isNaN(x)) return { ok: false, message: 'Réponse non reconnue (donne le temps en heures, ex : 1.5).' };
+        return approxEq(x, t, 0.01)
+          ? { ok: true, message: `Bravo ! t = <span class="answer">${t} h</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">${t} h</span>. Méthode : t = d ÷ v = ${d} ÷ ${v} = ${t} h.` };
+      },
+      solution: `t = ${d} ÷ ${v} = ${t} h`
+    };
+  },
+
+  'vit-d': () => {
+    const mode = rand(0, 1);
+    if (mode === 0) {
+      const v = choice([18, 36, 54, 72, 90, 108]); // multiples de 3.6
+      const result = v / 3.6;
+      return {
+        html: `Convertis <span class="mono">${v} km/h</span> en m/s.`,
+        check: (input) => {
+          const x = parseNum(input);
+          if (isNaN(x)) return { ok: false, message: 'Réponse non reconnue.' };
+          return approxEq(x, result, 0.05)
+            ? { ok: true, message: `Bravo ! ${v} km/h = <span class="answer">${result} m/s</span>.` }
+            : { ok: false, message: `Réponse attendue : <span class="answer">${result} m/s</span>. Méthode : on divise par 3,6. ${v} ÷ 3,6 = ${result}.` };
+        },
+        solution: `${v} ÷ 3,6 = ${result} m/s`
+      };
+    } else {
+      const ms = choice([5, 10, 15, 20, 25, 30, 50]);
+      const result = ms * 3.6;
+      return {
+        html: `Convertis <span class="mono">${ms} m/s</span> en km/h.`,
+        check: (input) => {
+          const x = parseNum(input);
+          if (isNaN(x)) return { ok: false, message: 'Réponse non reconnue.' };
+          return approxEq(x, result, 0.05)
+            ? { ok: true, message: `Bravo ! ${ms} m/s = <span class="answer">${result} km/h</span>.` }
+            : { ok: false, message: `Réponse attendue : <span class="answer">${result} km/h</span>. Méthode : on multiplie par 3,6. ${ms} × 3,6 = ${result}.` };
+        },
+        solution: `${ms} × 3,6 = ${result} km/h`
+      };
+    }
+  },
+
+  /* ========== FRACTIONS ========== */
+  'frac-a': () => {
+    // Fraction simplifiable. On part de [n,d] simplifiée puis on multiplie par k.
+    const baseNumDen = [[1,2],[2,3],[3,4],[1,3],[3,5],[2,5],[4,5],[1,6],[5,6],[3,8],[5,8],[7,8],[1,4],[5,7],[3,7]];
+    const [sn, sd] = choice(baseNumDen);
+    const k = choice([2,3,4,5,6,7,8,9]);
+    const n = sn * k;
+    const d = sd * k;
+    return {
+      html: `Simplifie la fraction <span class="mono">${n}/${d}</span>.`,
+      check: (input) => {
+        if (fracEqual(input, sn, sd)) {
+          // Vérifier que la fraction est sous forme simplifiée
+          const f = parseFraction(input);
+          if (!f) return { ok: false, message: 'Réponse non reconnue.' };
+          const [un, ud] = f;
+          if (pgcd(Math.abs(un), Math.abs(ud)) !== 1 && Math.abs(ud) !== 1) {
+            return { ok: false, message: `Bonne valeur mais pas simplifiée. La forme simplifiée est <span class="answer">${sn}/${sd}</span>.` };
+          }
+          return { ok: true, message: `Bravo ! <span class="answer">${n}/${d} = ${sn}/${sd}</span>.` };
+        }
+        return { ok: false, message: `Réponse attendue : <span class="answer">${sn}/${sd}</span>. On divise haut et bas par ${k} (le PGCD).` };
+      },
+      solution: `${n}/${d} = ${sn}/${sd} (on divise par ${k})`
+    };
+  },
+
+  'frac-b': () => {
+    // Addition / soustraction avec dénominateurs dont l'un est multiple de l'autre (ou égaux)
+    const mode = choice(['same', 'multiple']);
+    let n1, d1, n2, d2;
+    if (mode === 'same') {
+      d1 = d2 = choice([3, 4, 5, 6, 7, 8, 9]);
+      n1 = rand(1, d1 - 1);
+      n2 = rand(1, d1 - 1);
+    } else {
+      d1 = choice([2, 3, 4, 5]);
+      const k = choice([2, 3, 4]);
+      d2 = d1 * k;
+      n1 = rand(1, d1);
+      n2 = rand(1, d2 - 1);
+    }
+    const op = choice(['+', '-']);
+    // Calcul
+    let num, den;
+    if (d1 === d2) { num = (op === '+' ? n1 + n2 : n1 - n2); den = d1; }
+    else {
+      const lcm = (d1 * d2) / pgcd(d1, d2);
+      const a = n1 * (lcm / d1);
+      const b = n2 * (lcm / d2);
+      num = (op === '+' ? a + b : a - b);
+      den = lcm;
+    }
+    const [sn, sd] = simplifyFrac(num, den);
+    return {
+      html: `Calcule et simplifie : <span class="mono">${n1}/${d1} ${op} ${n2}/${d2}</span>`,
+      check: (input) => {
+        const f = parseFraction(input);
+        if (!f) return { ok: false, message: 'Réponse non reconnue.' };
+        const [un, ud] = f;
+        if (Math.abs(un * sd - sn * ud) < 0.0001) {
+          if (pgcd(Math.abs(un), Math.abs(ud)) !== 1 && Math.abs(ud) !== 1) {
+            return { ok: false, message: `Bonne valeur, mais pense à simplifier : <span class="answer">${fmtFrac(sn, sd)}</span>.` };
+          }
+          return { ok: true, message: `Bravo ! <span class="answer">${fmtFrac(sn, sd)}</span>.` };
+        }
+        return { ok: false, message: `Réponse attendue : <span class="answer">${fmtFrac(sn, sd)}</span>.` };
+      },
+      solution: `${n1}/${d1} ${op} ${n2}/${d2} = ${fmtFrac(sn, sd)}`
+    };
+  },
+
+  'frac-c': () => {
+    const n1 = rand(2, 9), d1 = rand(2, 9);
+    const n2 = rand(2, 9), d2 = rand(2, 9);
+    const num = n1 * n2;
+    const den = d1 * d2;
+    const [sn, sd] = simplifyFrac(num, den);
+    return {
+      html: `Calcule et simplifie : <span class="mono">${n1}/${d1} × ${n2}/${d2}</span>`,
+      check: (input) => {
+        const f = parseFraction(input);
+        if (!f) return { ok: false, message: 'Réponse non reconnue.' };
+        const [un, ud] = f;
+        if (Math.abs(un * sd - sn * ud) < 0.0001) {
+          if (pgcd(Math.abs(un), Math.abs(ud)) !== 1 && Math.abs(ud) !== 1) {
+            return { ok: false, message: `Bonne valeur, mais simplifie : <span class="answer">${fmtFrac(sn, sd)}</span>.` };
+          }
+          return { ok: true, message: `Bravo ! <span class="answer">${fmtFrac(sn, sd)}</span>.` };
+        }
+        return { ok: false, message: `Réponse attendue : <span class="answer">${fmtFrac(sn, sd)}</span>. (${n1}×${n2})/(${d1}×${d2}) = ${num}/${den}.` };
+      },
+      solution: `${n1}/${d1} × ${n2}/${d2} = ${num}/${den} = ${fmtFrac(sn, sd)}`
+    };
+  },
+
+  'frac-d': () => {
+    const n1 = rand(2, 9), d1 = rand(2, 9);
+    const n2 = rand(2, 9), d2 = rand(2, 9);
+    // a/b ÷ c/d = a*d / b*c
+    const num = n1 * d2;
+    const den = d1 * n2;
+    const [sn, sd] = simplifyFrac(num, den);
+    return {
+      html: `Calcule et simplifie : <span class="mono">${n1}/${d1} ÷ ${n2}/${d2}</span>`,
+      check: (input) => {
+        const f = parseFraction(input);
+        if (!f) return { ok: false, message: 'Réponse non reconnue.' };
+        const [un, ud] = f;
+        if (Math.abs(un * sd - sn * ud) < 0.0001) {
+          if (pgcd(Math.abs(un), Math.abs(ud)) !== 1 && Math.abs(ud) !== 1) {
+            return { ok: false, message: `Bonne valeur, mais simplifie : <span class="answer">${fmtFrac(sn, sd)}</span>.` };
+          }
+          return { ok: true, message: `Bravo ! <span class="answer">${fmtFrac(sn, sd)}</span>.` };
+        }
+        return { ok: false, message: `Réponse attendue : <span class="answer">${fmtFrac(sn, sd)}</span>. On multiplie par l&rsquo;inverse : ${n1}/${d1} × ${d2}/${n2} = ${num}/${den}.` };
+      },
+      solution: `${n1}/${d1} × ${d2}/${n2} = ${num}/${den} = ${fmtFrac(sn, sd)}`
+    };
+  },
+
+  'frac-e': () => {
+    // Fraction d'une quantité (résultat entier)
+    const denOptions = [2, 3, 4, 5, 6];
+    const d = choice(denOptions);
+    const n = rand(1, d - 1);
+    const k = choice([2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    const N = d * k; // multiple de d → résultat entier
+    const result = (n * N) / d;
+    const noms = ['élèves', 'billes', 'livres', 'pommes', 'kilomètres', 'euros', 'jours', 'points'];
+    const nom = choice(noms);
+    return {
+      html: `Calcule les <span class="highlight">${n}/${d}</span> de <span class="mono">${N} ${nom}</span>.`,
+      check: (input) => {
+        const v = parseNum(input);
+        if (isNaN(v)) return { ok: false, message: 'Réponse non reconnue.' };
+        return approxEq(v, result, 0.01)
+          ? { ok: true, message: `Bravo ! ${n}/${d} de ${N} = <span class="answer">${result}</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">${result}</span>. Méthode : ${N} × ${n} ÷ ${d} = ${result}.` };
+      },
+      solution: `${N} × ${n} ÷ ${d} = ${result}`
+    };
+  },
+
+  /* ========== PUISSANCES ========== */
+  'puiss-a': () => {
+    // Puissances petites (valeur calculable)
+    const cases = [
+      [2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10],
+      [3, 2], [3, 3], [3, 4], [3, 5],
+      [4, 2], [4, 3], [4, 4],
+      [5, 2], [5, 3], [5, 4],
+      [6, 2], [6, 3],
+      [7, 2], [7, 3],
+      [10, 2], [10, 3], [10, 4], [10, 5]
+    ];
+    const [a, n] = choice(cases);
+    const result = Math.pow(a, n);
+    return {
+      html: `Calcule la valeur de <span class="mono">${a}${sup(n)}</span> (donne un entier).`,
+      check: (input) => {
+        const v = parseNum(input);
+        if (isNaN(v)) return { ok: false, message: 'Réponse non reconnue.' };
+        return approxEq(v, result, 0.5)
+          ? { ok: true, message: `Bravo ! ${a}^${n} = <span class="answer">${result}</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">${result}</span>. C&rsquo;est ${a} multiplié ${n} fois par lui-même.` };
+      },
+      solution: `${a}^${n} = ${result}`
+    };
+  },
+
+  'puiss-b': () => {
+    const a = choice([2, 3, 5, 7, 10]);
+    const m = rand(2, 6);
+    const n = rand(2, 6);
+    return {
+      html: `Écris sous la forme <span class="mono">a${sup('n')}</span> : <span class="mono">${a}${sup(m)} × ${a}${sup(n)}</span>`,
+      check: (input) => {
+        const expected = [`${a}^${m+n}`];
+        return matchAlg(input, expected)
+          ? { ok: true, message: `Bravo ! <span class="answer">${a}^${m+n}</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">${a}^${m+n}</span>. Règle : on additionne les exposants quand on multiplie des puissances de même base.` };
+      },
+      solution: `${a}^${m} × ${a}^${n} = ${a}^${m+n}`
+    };
+  },
+
+  'puiss-c': () => {
+    const a = choice([2, 3, 5, 7, 10]);
+    const m = rand(5, 10);
+    const n = rand(1, m - 1);
+    return {
+      html: `Écris sous la forme <span class="mono">a${sup('n')}</span> : <span class="mono">${a}${sup(m)} ÷ ${a}${sup(n)}</span>`,
+      check: (input) => {
+        const expected = [`${a}^${m-n}`];
+        return matchAlg(input, expected)
+          ? { ok: true, message: `Bravo ! <span class="answer">${a}^${m-n}</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">${a}^${m-n}</span>. Règle : on soustrait les exposants quand on divise.` };
+      },
+      solution: `${a}^${m} ÷ ${a}^${n} = ${a}^${m-n}`
+    };
+  },
+
+  'puiss-d': () => {
+    const a = choice([2, 3, 5, 7, 10]);
+    const m = rand(2, 5);
+    const n = rand(2, 4);
+    return {
+      html: `Écris sous la forme <span class="mono">a${sup('n')}</span> : <span class="mono">(${a}${sup(m)})${sup(n)}</span>`,
+      check: (input) => {
+        const expected = [`${a}^${m*n}`];
+        return matchAlg(input, expected)
+          ? { ok: true, message: `Bravo ! <span class="answer">${a}^${m*n}</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">${a}^${m*n}</span>. Règle : on multiplie les exposants.` };
+      },
+      solution: `(${a}^${m})^${n} = ${a}^${m*n}`
+    };
+  },
+
+  'puiss-e': () => {
+    // Écrire en notation scientifique
+    const a = rand(2, 9);
+    const decimals = rand(0, 3) / 10; // 0, 0.1, 0.2, 0.3
+    const mantissa = +(a + decimals).toFixed(1);
+    const exp = choice([3, 4, 5, 6, -2, -3, -4]);
+    let displayNumber;
+    if (exp >= 0) {
+      displayNumber = mantissa * Math.pow(10, exp);
+      // Format sans notation scientifique
+      displayNumber = displayNumber.toLocaleString('fr-FR', { useGrouping: false, maximumFractionDigits: 10 });
+    } else {
+      displayNumber = (mantissa * Math.pow(10, exp)).toFixed(Math.abs(exp) + 1);
+    }
+    return {
+      html: `Écris en notation scientifique : <span class="mono">${displayNumber}</span><br><span style="font-size:13px;color:#6b6b80;">Format attendu : a × 10^n avec 1 ≤ a &lt; 10</span>`,
+      check: (input) => {
+        // Accepter "3.5 x 10^4", "3,5*10^4", "3.5×10^4", etc.
+        let s = String(input).toLowerCase().replace(/\s+/g, '').replace(',', '.').replace(/×/g, 'x').replace(/\*/g, 'x');
+        const m = s.match(/^(-?\d+(?:\.\d+)?)x10\^(-?\d+)$/);
+        if (!m) return { ok: false, message: `Format non reconnu. Attendu : ${mantissa} x 10^${exp}` };
+        const userMantissa = parseFloat(m[1]);
+        const userExp = parseInt(m[2]);
+        if (Math.abs(userMantissa - mantissa) < 0.05 && userExp === exp) {
+          return { ok: true, message: `Bravo ! <span class="answer">${mantissa} × 10^${exp}</span>.` };
+        }
+        return { ok: false, message: `Réponse attendue : <span class="answer">${mantissa} × 10^${exp}</span>.` };
+      },
+      solution: `${displayNumber} = ${mantissa} × 10^${exp}`
+    };
+  },
+
+  /* ========== FACTORISATION ========== */
+  'fact-a': () => {
+    const k = choice([2, 3, 4, 5, 6, 7]);
+    const a = rand(2, 9);
+    const b = rand(2, 12);
+    // k*a*x + k*b
+    const A = k * a;
+    const B = k * b;
+    const expected = [`${k}(${a}x+${b})`, `${k}(${a}x +${b})`, `${k}*(${a}x+${b})`];
+    return {
+      html: `Factorise : <span class="mono">${A}x + ${B}</span>`,
+      check: (input) => {
+        return matchAlg(input, expected)
+          ? { ok: true, message: `Bravo ! <span class="answer">${k}(${a}x + ${b})</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">${k}(${a}x + ${b})</span>. Le facteur commun est ${k}.` };
+      },
+      solution: `${A}x + ${B} = ${k}(${a}x + ${b})`
+    };
+  },
+
+  'fact-b': () => {
+    // x^2 + ax = x(x+a)
+    const a = rand(2, 12);
+    const expected = [`x(x+${a})`, `x*(x+${a})`, `x(${a}+x)`];
+    return {
+      html: `Factorise : <span class="mono">x² + ${a}x</span>`,
+      check: (input) => {
+        const s = normalizeAlg(input);
+        const ok = expected.some(f => normalizeAlg(f) === s);
+        return ok
+          ? { ok: true, message: `Bravo ! <span class="answer">x(x + ${a})</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">x(x + ${a})</span>. Le facteur commun est x.` };
+      },
+      solution: `x² + ${a}x = x(x + ${a})`
+    };
+  },
+
+  'fact-c': () => {
+    // k*x^2 + k*a*x = kx(x+a) (avec k facteur commun en plus de x)
+    const k = choice([2, 3, 4, 5]);
+    const a = rand(2, 9);
+    const A = k;
+    const B = k * a;
+    const expected = [`${k}x(x+${a})`, `${k}*x(x+${a})`, `${k}x*(x+${a})`];
+    return {
+      html: `Factorise : <span class="mono">${A}x² + ${B}x</span>`,
+      check: (input) => {
+        return matchAlg(input, expected)
+          ? { ok: true, message: `Bravo ! <span class="answer">${k}x(x + ${a})</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">${k}x(x + ${a})</span>. Le facteur commun est ${k}x.` };
+      },
+      solution: `${A}x² + ${B}x = ${k}x(x + ${a})`
+    };
+  },
+
+  'fact-d': () => {
+    // x^2 - a^2 = (x-a)(x+a)
+    const a = rand(2, 12);
+    const A2 = a * a;
+    const expected = [
+      `(x-${a})(x+${a})`,
+      `(x+${a})(x-${a})`,
+      `(x -${a})(x+${a})`,
+      `(x+${a})*(x-${a})`,
+      `(x-${a})*(x+${a})`
+    ];
+    return {
+      html: `Factorise (différence de carrés) : <span class="mono">x² − ${A2}</span>`,
+      check: (input) => {
+        return matchAlg(input, expected)
+          ? { ok: true, message: `Bravo ! <span class="answer">(x − ${a})(x + ${a})</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">(x − ${a})(x + ${a})</span>. Identité : a² − b² = (a − b)(a + b), avec a = x et b = ${a}.` };
+      },
+      solution: `x² − ${A2} = (x − ${a})(x + ${a})`
+    };
+  },
+
+  /* ========== ÉQUATIONS ========== */
+  'eq-a': () => {
+    const x = rand(-10, 15);
+    let a = rand(-12, 12);
+    if (a === 0) a = 5;
+    const b = x + a;
+    const aDisplay = a >= 0 ? `+ ${a}` : `− ${Math.abs(a)}`;
+    return {
+      html: `Résous : <span class="mono">x ${aDisplay} = ${b}</span>`,
+      check: (input) => {
+        const v = parseNum(input);
+        if (isNaN(v)) return { ok: false, message: 'Réponse non reconnue.' };
+        return approxEq(v, x, 0.01)
+          ? { ok: true, message: `Bravo ! x = <span class="answer">${x}</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">x = ${x}</span>. On ${a >= 0 ? 'soustrait ' + a : 'ajoute ' + Math.abs(a)} des deux côtés.` };
+      },
+      solution: `x = ${b} ${a >= 0 ? '− ' + a : '+ ' + Math.abs(a)} = ${x}`
+    };
+  },
+
+  'eq-b': () => {
+    const a = choice([2, 3, 4, 5, 6, 7, 8, -2, -3, -4, -5]);
+    const x = rand(-8, 12);
+    const b = a * x;
+    return {
+      html: `Résous : <span class="mono">${a}x = ${b}</span>`,
+      check: (input) => {
+        const f = parseFraction(input);
+        if (!f) return { ok: false, message: 'Réponse non reconnue.' };
+        const v = f[0] / f[1];
+        return approxEq(v, x, 0.01)
+          ? { ok: true, message: `Bravo ! x = <span class="answer">${x}</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">x = ${x}</span>. On divise par ${a} des deux côtés.` };
+      },
+      solution: `x = ${b} ÷ ${a} = ${x}`
+    };
+  },
+
+  'eq-c': () => {
+    const a = choice([2, 3, 4, 5, -2, -3, -4]);
+    const xVal = rand(-6, 10);
+    let b = rand(-15, 15);
+    if (b === 0) b = 3;
+    const c = a * xVal + b;
+    const bDisp = b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`;
+    const aDisp = a >= 0 ? `${a}` : `−${Math.abs(a)}`;
+    return {
+      html: `Résous : <span class="mono">${aDisp}x ${bDisp} = ${c}</span>`,
+      check: (input) => {
+        const f = parseFraction(input);
+        if (!f) return { ok: false, message: 'Réponse non reconnue.' };
+        const v = f[0] / f[1];
+        return approxEq(v, xVal, 0.01)
+          ? { ok: true, message: `Bravo ! x = <span class="answer">${xVal}</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">x = ${xVal}</span>. Étapes : ${aDisp}x = ${c} ${b >= 0 ? '− ' + b : '+ ' + Math.abs(b)} = ${c-b}, donc x = ${c-b} ÷ ${a} = ${xVal}.` };
+      },
+      solution: `${aDisp}x = ${c-b}, donc x = ${xVal}`
+    };
+  },
+
+  'eq-d': () => {
+    let a, c;
+    do {
+      a = choice([2, 3, 4, 5, 6, -2, -3]);
+      c = choice([1, 2, 3, 4, -1, -2, 5]);
+    } while (a === c);
+    const xVal = rand(-6, 10);
+    let b = rand(-12, 12);
+    if (b === 0) b = 2;
+    const d = (a - c) * xVal + b;
+    const bDisp = b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`;
+    const dDisp = d >= 0 ? `+ ${d}` : `− ${Math.abs(d)}`;
+    const aDisp = a >= 0 ? `${a}` : `−${Math.abs(a)}`;
+    const cDisp = c >= 0 ? `${c}` : `−${Math.abs(c)}`;
+    return {
+      html: `Résous : <span class="mono">${aDisp}x ${bDisp} = ${cDisp}x ${dDisp}</span>`,
+      check: (input) => {
+        const f = parseFraction(input);
+        if (!f) return { ok: false, message: 'Réponse non reconnue.' };
+        const v = f[0] / f[1];
+        return approxEq(v, xVal, 0.01)
+          ? { ok: true, message: `Bravo ! x = <span class="answer">${xVal}</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">x = ${xVal}</span>. Étapes : (${a} − ${c})x = ${d} − (${b}), donc ${a-c}x = ${d-b}, donc x = ${xVal}.` };
+      },
+      solution: `(${a-c})x = ${d-b}, donc x = ${xVal}`
+    };
+  },
+
+  'eq-e': () => {
+    // a(x + b) = c → x = c/a − b
+    const a = choice([2, 3, 4, 5, -2, -3]);
+    const xVal = rand(-6, 8);
+    let b = rand(-8, 8);
+    if (b === 0) b = 2;
+    const c = a * (xVal + b);
+    const bDisp = b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`;
+    const aDisp = a >= 0 ? `${a}` : `−${Math.abs(a)}`;
+    return {
+      html: `Résous : <span class="mono">${aDisp}(x ${bDisp}) = ${c}</span>`,
+      check: (input) => {
+        const f = parseFraction(input);
+        if (!f) return { ok: false, message: 'Réponse non reconnue.' };
+        const v = f[0] / f[1];
+        return approxEq(v, xVal, 0.01)
+          ? { ok: true, message: `Bravo ! x = <span class="answer">${xVal}</span>.` }
+          : { ok: false, message: `Réponse attendue : <span class="answer">x = ${xVal}</span>. Étapes : développe → ${aDisp}x ${a*b >= 0 ? '+ ' + (a*b) : '− ' + Math.abs(a*b)} = ${c}, donc ${aDisp}x = ${c - a*b}, x = ${xVal}.` };
+      },
+      solution: `${aDisp}x = ${c - a*b}, donc x = ${xVal}`
+    };
+  }
+
+};
+
+/* ============================================================
+   ATTACHEMENT AUX EXERCICES
+============================================================ */
+document.querySelectorAll('.exercise').forEach(ex => {
+  const id = ex.dataset.ex;
+  const questionEl = ex.querySelector('.question');
+  const inputEl = ex.querySelector('.answer-input');
+  const checkBtn = ex.querySelector('.btn-check');
+  const newBtn = ex.querySelector('.btn-new');
+  const showBtn = ex.querySelector('.btn-show');
+  const feedbackEl = ex.querySelector('.feedback');
+
+  let current = null;
+  let answered = false;
+
+  function loadNew() {
+    if (!generators[id]) { questionEl.textContent = '(générateur manquant)'; return; }
+    current = generators[id]();
+    questionEl.innerHTML = current.html;
+    inputEl.value = '';
+    inputEl.classList.remove('ok', 'ko');
+    feedbackEl.classList.remove('show', 'ok', 'ko', 'hint');
+    feedbackEl.innerHTML = '';
+    answered = false;
+    inputEl.focus();
+  }
+
+  checkBtn.addEventListener('click', () => {
+    if (!current) return;
+    if (answered) { loadNew(); return; }
+    const result = current.check(inputEl.value);
+    feedbackEl.innerHTML = result.message;
+    feedbackEl.classList.add('show');
+    if (result.ok) {
+      feedbackEl.classList.add('ok');
+      feedbackEl.classList.remove('ko');
+      inputEl.classList.add('ok');
+      inputEl.classList.remove('ko');
+    } else {
+      feedbackEl.classList.add('ko');
+      feedbackEl.classList.remove('ok');
+      inputEl.classList.add('ko');
+      inputEl.classList.remove('ok');
+    }
+    recordScore(id, result.ok);
+    answered = true;
+    checkBtn.textContent = 'Suivant →';
+  });
+
+  newBtn.addEventListener('click', () => {
+    checkBtn.textContent = 'Vérifier';
+    loadNew();
+  });
+
+  showBtn.addEventListener('click', () => {
+    if (!current) return;
+    feedbackEl.innerHTML = `<strong>Solution :</strong> ${current.solution}`;
+    feedbackEl.classList.add('show', 'hint');
+    feedbackEl.classList.remove('ok', 'ko');
+  });
+
+  inputEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      checkBtn.click();
+    }
+  });
+
+  // Initialisation
+  loadNew();
+  refreshExerciseScore(id);
+});
+
+/* ============================================================
+   NAVIGATION : scroll spy + clavier
+============================================================ */
+const navLinks = document.querySelectorAll('#nav a');
+const sections = document.querySelectorAll('main section[id]');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+      });
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+
+sections.forEach(s => observer.observe(s));
+
+// Navigation clavier ↑↓ (entre chapitres) — uniquement si pas dans un input
+document.addEventListener('keydown', (e) => {
+  if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  e.preventDefault();
+  const ids = Array.from(sections).map(s => s.id);
+  const active = document.querySelector('#nav a.active');
+  const currentId = active ? active.getAttribute('href').slice(1) : ids[0];
+  let i = ids.indexOf(currentId);
+  if (e.key === 'ArrowDown') i = Math.min(ids.length - 1, i + 1);
+  else i = Math.max(0, i - 1);
+  document.getElementById(ids[i]).scrollIntoView({ behavior: 'smooth' });
+});
+
+/* Init dashboard */
+refreshDashboard();
+</script>
+
+</body>
+</html>
